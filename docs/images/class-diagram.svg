@@ -1,0 +1,652 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3518 1759" width="3518" height="1759" font-family="Pretendard, Malgun Gothic, Segoe UI, Consolas, sans-serif">
+
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="triangle" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M 1 1 L 13 7 L 1 13 z" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#334155" stroke="#334155" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <rect width="3518" height="1759" fill="#f1f5f9"/>
+  <text x="45" y="25" font-size="18" font-weight="700" fill="#0f172a">PvZ Console Game (Refactored) — 전체 클래스 다이어그램 (총 33개 타입 / 7개 모듈 + Engine)</text>
+  <g transform="translate(2598, 8)">
+    <line x1="0" y1="10" x2="36" y2="10" stroke="#334155" stroke-width="1.8" marker-end="url(#triangle)"/>
+    <text x="42" y="14" font-size="12" fill="#334155">상속 (Inheritance)</text>
+    <line x1="165" y1="10" x2="201" y2="10" stroke="#334155" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#triangle)"/>
+    <text x="207" y="14" font-size="12" fill="#334155">구현 (Implements)</text>
+    <line x1="335" y1="10" x2="371" y2="10" stroke="#334155" stroke-width="1.8" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <text x="377" y="14" font-size="12" fill="#334155">소유/합성 (Composition)</text>
+    <line x1="535" y1="10" x2="571" y2="10" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="577" y="14" font-size="12" fill="#334155">참조 (Association)</text>
+    <line x1="705" y1="10" x2="741" y2="10" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+    <text x="747" y="14" font-size="12" fill="#334155">생성/의존 (Dependency)</text>
+  </g>
+  <g>
+    <rect x="35" y="43" width="547" height="351" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2" stroke-opacity="0.65"/>
+    <rect x="35" y="43" width="184" height="26" rx="8" fill="#6366f1"/>
+    <text x="49" y="61" font-size="13" font-weight="700" fill="#ffffff">Root / ConsoleEngine</text>
+  </g>
+  <g>
+    <rect x="610" y="43" width="250" height="256" rx="12" fill="#fdf4ff" stroke="#c026d3" stroke-width="2" stroke-opacity="0.65"/>
+    <rect x="610" y="43" width="67" height="26" rx="8" fill="#c026d3"/>
+    <text x="624" y="61" font-size="13" font-weight="700" fill="#ffffff">Input</text>
+  </g>
+  <g>
+    <rect x="35" y="402" width="1090" height="219" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2" stroke-opacity="0.65"/>
+    <rect x="35" y="402" width="59" height="26" rx="8" fill="#475569"/>
+    <text x="49" y="420" font-size="13" font-weight="700" fill="#ffffff">Core</text>
+  </g>
+  <g>
+    <rect x="35" y="634" width="907" height="456" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2" stroke-opacity="0.65"/>
+    <rect x="35" y="634" width="223" height="26" rx="8" fill="#ca8a04"/>
+    <text x="49" y="652" font-size="13" font-weight="700" fill="#ffffff">View (Rendering &amp; Layout)</text>
+  </g>
+  <g>
+    <rect x="35" y="1103" width="564" height="397" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2" stroke-opacity="0.65"/>
+    <rect x="35" y="1103" width="176" height="26" rx="8" fill="#e11d48"/>
+    <text x="49" y="1121" font-size="13" font-weight="700" fill="#ffffff">Art (ASCII Sprites)</text>
+  </g>
+  <g>
+    <rect x="627" y="1103" width="1051" height="601" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" stroke-opacity="0.65"/>
+    <rect x="627" y="1103" width="254" height="26" rx="8" fill="#0284c7"/>
+    <text x="641" y="1121" font-size="13" font-weight="700" fill="#ffffff">Config (Definitions &amp; Stages)</text>
+  </g>
+  <g>
+    <rect x="1723" y="43" width="1599" height="634" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" stroke-opacity="0.65"/>
+    <rect x="1723" y="43" width="215" height="26" rx="8" fill="#059669"/>
+    <text x="1737" y="61" font-size="13" font-weight="700" fill="#ffffff">World (Domain &amp; Systems)</text>
+  </g>
+  <g>
+    <rect x="1723" y="705" width="1750" height="668" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-opacity="0.65"/>
+    <rect x="1723" y="705" width="223" height="26" rx="8" fill="#ea580c"/>
+    <text x="1737" y="723" font-size="13" font-weight="700" fill="#ffffff">Entities (Domain Objects)</text>
+  </g>
+  <g id="edges">
+    <path d="M 310.0,229.5 L 282.0,158.0" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#triangle)"/>
+    <path d="M 562.0,186.1 L 630.0,152.9" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 562.0,272.9 L 1686.0,272.9 L 1686.0,166.8 L 1743.0,166.8" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <rect x="1665.0" y="156.75" width="42" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="1686" y="168.75" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">owns</text>
+    <path d="M 423.4,374.0 L 423.4,654.0 L 445.5,654.0 L 445.5,676.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 448.6,374.0 L 448.6,646.0 L 768.5,646.0 L 768.5,676.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 840.0,182.0 L 1700.0,182.0 L 1700.0,248.5 L 1743.0,248.5" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <rect x="1665.0" y="238.5" width="70" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="1700" y="250.5" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">controls</text>
+    <path d="M 300.0,792.0 L 276.0,763.5" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 707.1,676.0 L 707.1,662.0 L 209.7,662.0 L 209.7,676.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 591.0,792.0 L 1714.0,792.0 L 1714.0,340.1 L 1743.0,340.1" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <rect x="1689.5" y="330.06" width="49" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="1714" y="342.06" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">reads</text>
+    <path d="M 2120.0,199.4 L 2144.0,166.2" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 1875.0,85.0 L 1875.0,58.0 L 2558.0,58.0 L 2558.0,85.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 1950.3,85.0 L 1950.3,50.0 L 2850.0,50.0 L 2850.0,85.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 2025.8,85.0 L 2025.8,42.0 L 3146.0,42.0 L 3146.0,85.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 1837.2,412.0 L 1837.2,531.5 L 2053.0,531.5" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 1901.3,412.0 L 1901.3,422.0 L 2455.0,422.0 L 2455.0,444.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 1961.7,412.0 L 1961.7,428.0 L 2719.5,428.0 L 2719.5,444.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 2022.0,412.0 L 2022.0,434.0 L 2963.0,434.0 L 2963.0,444.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 2082.3,412.0 L 2082.3,439.0 L 3197.0,439.0 L 3197.0,444.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 1865.0,1015.0 L 1865.0,988.0 L 2063.0,988.0 L 2063.0,960.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#triangle)"/>
+    <path d="M 2129.0,1015.0 L 2129.0,988.0 L 2129.0,988.0 L 2129.0,960.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#triangle)"/>
+    <path d="M 2393.0,1015.0 L 2393.0,988.0 L 2195.0,988.0 L 2195.0,960.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#triangle)"/>
+    <path d="M 2693.0,1015.0 L 2693.0,988.0 L 2889.8,988.0 L 2889.8,960.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#triangle)"/>
+    <path d="M 2967.0,1015.0 L 2967.0,988.0 L 2945.0,988.0 L 2945.0,960.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#triangle)"/>
+    <path d="M 3241.0,1015.0 L 3241.0,988.0 L 3000.2,988.0 L 3000.2,960.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#triangle)"/>
+    <path d="M 2807.0,853.5 L 2783.0,797.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <rect x="2762.0" y="787.0" width="42" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="2783" y="799.0" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">0..1</text>
+    <path d="M 3107.0,791.5 L 3083.0,853.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <rect x="3051.5" y="843.5" width="63" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="3083" y="855.5" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">creates</text>
+    <path d="M 1240.5,1346.0 L 1240.5,1323.0 L 1206.5,1323.0 L 1206.5,1301.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#triangle)"/>
+    <path d="M 1536.0,1346.0 L 1536.0,1323.0 L 1305.5,1323.0 L 1305.5,1301.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#triangle)"/>
+    <path d="M 1215.8,1509.0 L 1215.8,1476.0 L 1240.5,1476.0 L 1240.5,1454.0" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#triangle)"/>
+    <path d="M 938.0,1486.0 L 1073.0,1486.0 L 1073.0,1223.0 L 1091.0,1223.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <rect x="1048.5" y="1213.0" width="49" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="1073" y="1225.0" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">All[]</text>
+    <path d="M 788.5,1305.0 L 851.0,1283.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <rect x="826.5" y="1273" width="49" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="851.0" y="1285" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">All[]</text>
+    <path d="M 2558.0,279.0 L 2558.0,691.0 L 2129.0,691.0 L 2129.0,747.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <rect x="2101.0" y="681" width="56" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="2129.0" y="693" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">stores</text>
+    <path d="M 2850.0,317.0 L 2850.0,703.0 L 2945.0,703.0 L 2945.0,747.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <rect x="2913.5" y="693" width="63" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="2945.0" y="705" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">manages</text>
+    <path d="M 2179.0,619.0 L 2179.0,715.0 L 1727.0,715.0 L 1727.0,1175.0 L 1973.5,1175.0 L 1973.5,1197.0" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
+    <path d="M 1507.0,1596.5 L 1726.0,1596.5 L 1726.0,853.5 L 1964.0,853.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <rect x="1694.5" y="843.5" width="63" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="1726" y="855.5" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">creates</text>
+  </g>
+  <g id="classes">
+    <g filter="url(#shadow)">
+      <rect x="55" y="85" width="227" height="146" rx="7" fill="#ffffff" stroke="#6366f1" stroke-width="1.6"/>
+      <path d="M 62,85 H 275 A 7,7 0 0 1 282,92 V 129 H 55 V 92 A 7,7 0 0 1 62,85 Z" fill="#4f46e5"/>
+      <text x="168.5" y="101" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«interface» ConsoleEngine</text>
+      <text x="168.5" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">IGameScene</text>
+      <line x1="55" y1="137" x2="282" y2="137" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="71" y="159" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Initialize(ctx)</text>
+      <text x="71" y="178" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ UpdateUi(ctx, dt)</text>
+      <text x="71" y="197" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ UpdateWorld(ctx, dt)</text>
+      <text x="71" y="216" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Render(ctx)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="310" y="85" width="252" height="289" rx="7" fill="#ffffff" stroke="#6366f1" stroke-width="1.6"/>
+      <path d="M 317,85 H 555 A 7,7 0 0 1 562,92 V 129 H 310 V 92 A 7,7 0 0 1 317,85 Z" fill="#4f46e5"/>
+      <text x="436.0" y="101" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="436.0" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">PvzScene</text>
+      <text x="326" y="151" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _layout: BoardLayout</text>
+      <text x="326" y="170" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _world: GameWorld</text>
+      <text x="326" y="189" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _player: PlayerController</text>
+      <text x="326" y="208" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _board: BoardView</text>
+      <text x="326" y="227" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _hud: HudView</text>
+      <line x1="310" y1="242" x2="562" y2="242" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="326" y="264" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Initialize(ctx)</text>
+      <text x="326" y="283" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ UpdateUi(ctx, dt)</text>
+      <text x="326" y="302" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ UpdateWorld(ctx, dt)</text>
+      <text x="326" y="321" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Render(ctx)</text>
+      <text x="326" y="340" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- StartStage(ctx, index)</text>
+      <text x="326" y="359" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- UpdateEndScreen(ctx, dt)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="630" y="85" width="210" height="194" rx="7" fill="#ffffff" stroke="#c026d3" stroke-width="1.6"/>
+      <path d="M 637,85 H 833 A 7,7 0 0 1 840,92 V 129 H 630 V 92 A 7,7 0 0 1 637,85 Z" fill="#a21caf"/>
+      <text x="735.0" y="101" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="735.0" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">PlayerController</text>
+      <text x="646" y="151" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _world: GameWorld</text>
+      <text x="646" y="170" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Selected: PlantKind</text>
+      <line x1="630" y1="185" x2="840" y2="185" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="646" y="207" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Reset()</text>
+      <text x="646" y="226" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Update(ctx)</text>
+      <text x="646" y="245" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- TryPlant()</text>
+      <text x="646" y="264" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- Reject(msg)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="55" y="444" width="350" height="157" rx="7" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+      <path d="M 62,444 H 398 A 7,7 0 0 1 405,451 V 488 H 55 V 451 A 7,7 0 0 1 62,444 Z" fill="#334155"/>
+      <text x="230.0" y="460" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«enum»</text>
+      <text x="230.0" y="479" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">PlantKind / ZombieKind / GameState</text>
+      <text x="71" y="510" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">PlantKind: Peashooter, Sunflower,</text>
+      <text x="71" y="529" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">  Wallnut, CherryBomb</text>
+      <text x="71" y="548" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">ZombieKind: Normal, Cone, Bucket</text>
+      <text x="71" y="567" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">GameState: Playing, StageClear,</text>
+      <text x="71" y="586" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">  GameOver, Victory</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="429" y="444" width="244" height="138" rx="7" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+      <path d="M 436,444 H 666 A 7,7 0 0 1 673,451 V 488 H 429 V 451 A 7,7 0 0 1 436,444 Z" fill="#334155"/>
+      <text x="551.0" y="460" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«static class»</text>
+      <text x="551.0" y="479" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">GridMetrics</text>
+      <text x="445" y="510" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Cols = 9, Rows = 5</text>
+      <text x="445" y="529" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ CellW = 8, CellH = 3</text>
+      <text x="445" y="548" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ BoardW = 72, BoardH = 15</text>
+      <text x="445" y="567" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ HudRows = 3</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="697" y="444" width="408" height="138" rx="7" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+      <path d="M 704,444 H 1098 A 7,7 0 0 1 1105,451 V 488 H 697 V 451 A 7,7 0 0 1 704,444 Z" fill="#334155"/>
+      <text x="901.0" y="460" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«static class»</text>
+      <text x="901.0" y="479" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Balance</text>
+      <text x="713" y="510" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ StartSun = 50, SunflowerAmount = 25</text>
+      <text x="713" y="529" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ PeaInterval = 1.5f, PeaDamage = 20f</text>
+      <text x="713" y="548" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ ZombieDps = 100f, ArmorBreakHp = 270f</text>
+      <text x="713" y="567" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ BlastDuration = 0.45f, StageBannerTime = 2.5f</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="1743" y="85" width="377" height="327" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+      <path d="M 1750,85 H 2113 A 7,7 0 0 1 2120,92 V 129 H 1743 V 92 A 7,7 0 0 1 1750,85 Z" fill="#047857"/>
+      <text x="1931.5" y="101" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="1931.5" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">GameWorld</text>
+      <text x="1759" y="151" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Juice: Juice, Rng: Random</text>
+      <text x="1759" y="170" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Fx: Effects, Lawn: Lawn</text>
+      <text x="1759" y="189" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Cursor: PlayerCursor, Sun: SunBank</text>
+      <text x="1759" y="208" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Horde: ZombieHorde, Peas: PeaField</text>
+      <text x="1759" y="227" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ SkySuns: SkySunField, Blasts: List&lt;Blast&gt;</text>
+      <text x="1759" y="246" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Banner: Banner, State: GameState</text>
+      <text x="1759" y="265" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ StageIndex: int, Stage: StageConfig</text>
+      <text x="1759" y="284" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Time: float, EndTimer: float</text>
+      <line x1="1743" y1="299" x2="2120" y2="299" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1759" y="321" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ StartStage(index)</text>
+      <text x="1759" y="340" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Update(dt)</text>
+      <text x="1759" y="359" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Explode(row, col)</text>
+      <text x="1759" y="378" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- SpawnDueZombies()</text>
+      <text x="1759" y="397" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- CheckStageComplete()</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2144" y="85" width="260" height="232" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+      <path d="M 2151,85 H 2397 A 7,7 0 0 1 2404,92 V 129 H 2144 V 92 A 7,7 0 0 1 2151,85 Z" fill="#047857"/>
+      <text x="2274.0" y="101" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2274.0" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Effects</text>
+      <text x="2160" y="151" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _juice: Juice</text>
+      <text x="2160" y="170" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _layout: BoardLayout</text>
+      <line x1="2144" y1="185" x2="2404" y2="185" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2160" y="207" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Warn(col, row, msg)</text>
+      <text x="2160" y="226" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ PlantPlaced(row, col)</text>
+      <text x="2160" y="245" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Explosion(row, col)</text>
+      <text x="2160" y="264" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ ZombieKilled(z)</text>
+      <text x="2160" y="283" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ PlantEaten(row, col)</text>
+      <text x="2160" y="302" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ PeaHit(p) / StageCleared()</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2428" y="85" width="260" height="194" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+      <path d="M 2435,85 H 2681 A 7,7 0 0 1 2688,92 V 129 H 2428 V 92 A 7,7 0 0 1 2435,85 Z" fill="#047857"/>
+      <text x="2558.0" y="101" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2558.0" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Lawn</text>
+      <text x="2444" y="151" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _grid: Plant?[5, 9]</text>
+      <line x1="2428" y1="166" x2="2688" y2="166" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2444" y="188" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ this[row, col]: Plant?</text>
+      <text x="2444" y="207" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ IsEmpty(row, col): bool</text>
+      <text x="2444" y="226" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Place(row, col, plant)</text>
+      <text x="2444" y="245" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Remove(row, col) / Clear()</text>
+      <text x="2444" y="264" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Plants(): IEnumerable</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2712" y="85" width="276" height="232" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+      <path d="M 2719,85 H 2981 A 7,7 0 0 1 2988,92 V 129 H 2712 V 92 A 7,7 0 0 1 2719,85 Z" fill="#047857"/>
+      <text x="2850.0" y="101" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2850.0" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">ZombieHorde</text>
+      <text x="2728" y="151" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _zombies: List&lt;Zombie&gt;</text>
+      <text x="2728" y="170" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _fx: Effects</text>
+      <text x="2728" y="189" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Count: int, Killed: int</text>
+      <line x1="2712" y1="204" x2="2988" y2="204" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2728" y="226" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Add(z) / Kill(z) / Clear()</text>
+      <text x="2728" y="245" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ HasTargetFor(row, col): bool</text>
+      <text x="2728" y="264" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ FirstHitBy(pea): Zombie?</text>
+      <text x="2728" y="283" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ KillInArea(row, col)</text>
+      <text x="2728" y="302" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ UpdateAll(world, dt): bool</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="3012" y="85" width="268" height="232" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+      <path d="M 3019,85 H 3273 A 7,7 0 0 1 3280,92 V 129 H 3012 V 92 A 7,7 0 0 1 3019,85 Z" fill="#047857"/>
+      <text x="3146.0" y="101" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="3146.0" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">SpawnSchedule</text>
+      <text x="3028" y="151" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _entries: List&lt;SpawnEntry&gt;</text>
+      <text x="3028" y="170" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _bag: List&lt;int&gt;</text>
+      <text x="3028" y="189" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _rng: Random, _next: int</text>
+      <text x="3028" y="208" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ IsExhausted: bool</text>
+      <line x1="3012" y1="223" x2="3280" y2="223" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="3028" y="245" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Build(cfg, stageIndex)</text>
+      <text x="3028" y="264" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ TryTakeDue(time, out entry)</text>
+      <text x="3028" y="283" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- NextRow(): int</text>
+      <text x="3028" y="302" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- RollKind(): ZombieKind</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2053" y="444" width="252" height="175" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+      <path d="M 2060,444 H 2298 A 7,7 0 0 1 2305,451 V 488 H 2053 V 451 A 7,7 0 0 1 2060,444 Z" fill="#047857"/>
+      <text x="2179.0" y="460" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2179.0" y="479" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">PeaField</text>
+      <text x="2069" y="510" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _peas: List&lt;Pea&gt;</text>
+      <text x="2069" y="529" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Items: IReadOnlyList&lt;Pea&gt;</text>
+      <line x1="2053" y1="544" x2="2305" y2="544" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2069" y="566" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Clear()</text>
+      <text x="2069" y="585" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Fire(row, col)</text>
+      <text x="2069" y="604" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Update(world, dt)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2329" y="444" width="252" height="213" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+      <path d="M 2336,444 H 2574 A 7,7 0 0 1 2581,451 V 488 H 2329 V 451 A 7,7 0 0 1 2336,444 Z" fill="#047857"/>
+      <text x="2455.0" y="460" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2455.0" y="479" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">SkySunField</text>
+      <text x="2345" y="510" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _suns: List&lt;SkySun&gt;</text>
+      <text x="2345" y="529" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _bank: SunBank</text>
+      <text x="2345" y="548" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _cursor: PlayerCursor</text>
+      <text x="2345" y="567" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _fx: Effects</text>
+      <line x1="2329" y1="582" x2="2581" y2="582" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2345" y="604" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Reset()</text>
+      <text x="2345" y="623" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Update(dt, spawnInterval)</text>
+      <text x="2345" y="642" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- TrySpawn()</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2605" y="444" width="229" height="213" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+      <path d="M 2612,444 H 2827 A 7,7 0 0 1 2834,451 V 488 H 2605 V 451 A 7,7 0 0 1 2612,444 Z" fill="#047857"/>
+      <text x="2719.5" y="460" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2719.5" y="479" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">SunBank</text>
+      <text x="2621" y="510" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Amount: int</text>
+      <text x="2621" y="529" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ WarnTimer: float</text>
+      <text x="2621" y="548" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ IsWarning: bool</text>
+      <line x1="2605" y1="563" x2="2834" y2="563" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2621" y="585" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Reset() / Tick(dt)</text>
+      <text x="2621" y="604" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ CanAfford(cost): bool</text>
+      <text x="2621" y="623" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Add(amt) / Spend(cost)</text>
+      <text x="2621" y="642" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Warn()</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2858" y="444" width="210" height="175" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+      <path d="M 2865,444 H 3061 A 7,7 0 0 1 3068,451 V 488 H 2858 V 451 A 7,7 0 0 1 2865,444 Z" fill="#047857"/>
+      <text x="2963.0" y="460" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2963.0" y="479" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">PlayerCursor</text>
+      <text x="2874" y="510" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Row: int</text>
+      <text x="2874" y="529" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Col: int</text>
+      <line x1="2858" y1="544" x2="3068" y2="544" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2874" y="566" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Reset()</text>
+      <text x="2874" y="585" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ MoveLeft/Right()</text>
+      <text x="2874" y="604" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ MoveUp/Down()</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="3092" y="444" width="210" height="175" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+      <path d="M 3099,444 H 3295 A 7,7 0 0 1 3302,451 V 488 H 3092 V 451 A 7,7 0 0 1 3099,444 Z" fill="#047857"/>
+      <text x="3197.0" y="460" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="3197.0" y="479" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Banner</text>
+      <text x="3108" y="510" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Text: string</text>
+      <text x="3108" y="529" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Color: Rgb</text>
+      <text x="3108" y="548" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Timer: float</text>
+      <line x1="3092" y1="563" x2="3302" y2="563" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="3108" y="585" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Show(txt, col, sec)</text>
+      <text x="3108" y="604" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Tick(dt)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="55" y="676" width="221" height="175" rx="7" fill="#ffffff" stroke="#ca8a04" stroke-width="1.6"/>
+      <path d="M 62,676 H 269 A 7,7 0 0 1 276,683 V 720 H 55 V 683 A 7,7 0 0 1 62,676 Z" fill="#a16207"/>
+      <text x="165.5" y="692" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="165.5" y="711" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">BoardLayout</text>
+      <text x="71" y="742" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Bx: int</text>
+      <text x="71" y="761" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Ox: int, Oy: int</text>
+      <line x1="55" y1="776" x2="276" y2="776" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="71" y="798" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ UpdateOrigin(width)</text>
+      <text x="71" y="817" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ ApplyShake(camera)</text>
+      <text x="71" y="836" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ ToJuice(cellX, cellY)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="300" y="676" width="291" height="232" rx="7" fill="#ffffff" stroke="#ca8a04" stroke-width="1.6"/>
+      <path d="M 307,676 H 584 A 7,7 0 0 1 591,683 V 720 H 300 V 683 A 7,7 0 0 1 307,676 Z" fill="#a16207"/>
+      <text x="445.5" y="692" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="445.5" y="711" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">BoardView</text>
+      <text x="316" y="742" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _layout: BoardLayout</text>
+      <text x="316" y="761" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _world: GameWorld</text>
+      <text x="316" y="780" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _flash: bool</text>
+      <line x1="300" y1="795" x2="591" y2="795" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="316" y="817" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Render(r, flash, selected)</text>
+      <text x="316" y="836" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- DrawLawn(r) / DrawPlants(r)</text>
+      <text x="316" y="855" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- DrawZombies(r) / DrawPeas(r)</text>
+      <text x="316" y="874" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- DrawBlasts(r) / DrawSkySuns(r)</text>
+      <text x="316" y="893" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- DrawCursor(r, selected)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="615" y="676" width="307" height="213" rx="7" fill="#ffffff" stroke="#ca8a04" stroke-width="1.6"/>
+      <path d="M 622,676 H 915 A 7,7 0 0 1 922,683 V 720 H 615 V 683 A 7,7 0 0 1 622,676 Z" fill="#a16207"/>
+      <text x="768.5" y="692" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="768.5" y="711" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">HudView</text>
+      <text x="631" y="742" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _layout: BoardLayout</text>
+      <text x="631" y="761" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- _world: GameWorld</text>
+      <line x1="615" y1="776" x2="922" y2="776" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="631" y="798" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Render(r, paused, selected)</text>
+      <text x="631" y="817" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- DrawHud(r, selected)</text>
+      <text x="631" y="836" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- DrawCard(r, slot, def, sel)</text>
+      <text x="631" y="855" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- DrawFooter(r)</text>
+      <text x="631" y="874" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">- DrawBannerAndOverlays(r, paused)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="55" y="932" width="237" height="108" rx="7" fill="#ffffff" stroke="#ca8a04" stroke-width="1.6"/>
+      <path d="M 62,932 H 285 A 7,7 0 0 1 292,939 V 976 H 55 V 939 A 7,7 0 0 1 62,932 Z" fill="#a16207"/>
+      <text x="173.5" y="948" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«static class»</text>
+      <text x="173.5" y="967" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Canvas</text>
+      <line x1="55" y1="984" x2="292" y2="984" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="71" y="1006" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Fill(r, x, y, w, h, bg)</text>
+      <text x="71" y="1025" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Mix(a, b, t): Rgb</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="316" y="932" width="307" height="138" rx="7" fill="#ffffff" stroke="#ca8a04" stroke-width="1.6"/>
+      <path d="M 323,932 H 616 A 7,7 0 0 1 623,939 V 976 H 316 V 939 A 7,7 0 0 1 323,932 Z" fill="#a16207"/>
+      <text x="469.5" y="948" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«static class»</text>
+      <text x="469.5" y="967" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Palette</text>
+      <text x="332" y="998" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ LawnA, LawnB, HudBg: Rgb</text>
+      <text x="332" y="1017" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Pea, PlantHurt, PlantPuff: Rgb</text>
+      <text x="332" y="1036" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ ZombieGore, PlantGore, Fire: Rgb</text>
+      <text x="332" y="1055" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ OverlayBg: Rgb</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="55" y="1145" width="220" height="100" rx="7" fill="#ffffff" stroke="#e11d48" stroke-width="1.6"/>
+      <path d="M 62,1145 H 268 A 7,7 0 0 1 275,1152 V 1189 H 55 V 1152 A 7,7 0 0 1 62,1145 Z" fill="#be123c"/>
+      <text x="165.0" y="1161" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«readonly record struct»</text>
+      <text x="165.0" y="1180" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Seg</text>
+      <text x="71" y="1211" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ T: string</text>
+      <text x="71" y="1230" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ C: Rgb</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="55" y="1263" width="210" height="81" rx="7" fill="#ffffff" stroke="#e11d48" stroke-width="1.6"/>
+      <path d="M 62,1263 H 258 A 7,7 0 0 1 265,1270 V 1307 H 55 V 1270 A 7,7 0 0 1 62,1263 Z" fill="#be123c"/>
+      <text x="160.0" y="1279" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«static class»</text>
+      <text x="160.0" y="1298" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">SunArt</text>
+      <text x="71" y="1329" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ SkySun: Seg[]</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="55" y="1362" width="291" height="118" rx="7" fill="#ffffff" stroke="#e11d48" stroke-width="1.6"/>
+      <path d="M 62,1362 H 339 A 7,7 0 0 1 346,1369 V 1406 H 55 V 1369 A 7,7 0 0 1 62,1362 Z" fill="#be123c"/>
+      <text x="200.5" y="1378" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«static class»</text>
+      <text x="200.5" y="1397" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">ZombieArt</text>
+      <text x="71" y="1428" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">- Skin, BodyColor, LegColor: Rgb</text>
+      <line x1="55" y1="1443" x2="346" y2="1443" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="71" y="1465" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Compose(z: Zombie): Seg[]</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="366" y="1145" width="213" height="176" rx="7" fill="#ffffff" stroke="#e11d48" stroke-width="1.6"/>
+      <path d="M 373,1145 H 572 A 7,7 0 0 1 579,1152 V 1189 H 366 V 1152 A 7,7 0 0 1 373,1145 Z" fill="#be123c"/>
+      <text x="472.5" y="1161" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«static class»</text>
+      <text x="472.5" y="1180" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">PlantArt</text>
+      <text x="382" y="1211" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Peashooter: Seg[]</text>
+      <text x="382" y="1230" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Sunflower: Seg[]</text>
+      <text x="382" y="1249" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ CherryBomb: Seg[]</text>
+      <text x="382" y="1268" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ WalnutFull: Seg[]</text>
+      <text x="382" y="1287" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ WalnutCracked: Seg[]</text>
+      <text x="382" y="1306" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ WalnutBroken: Seg[]</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="647" y="1145" width="408" height="138" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+      <path d="M 654,1145 H 1048 A 7,7 0 0 1 1055,1152 V 1189 H 647 V 1152 A 7,7 0 0 1 654,1145 Z" fill="#0369a1"/>
+      <text x="851.0" y="1161" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed record»</text>
+      <text x="851.0" y="1180" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">StageConfig</text>
+      <text x="663" y="1211" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Name: string, Total: int, FinalWave: int</text>
+      <text x="663" y="1230" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ FirstDelay, StartInterval, EndInterval: float</text>
+      <text x="663" y="1249" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Speed, ConeRatio, BucketRatio: float</text>
+      <text x="663" y="1268" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ SunInterval: float</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="647" y="1305" width="283" height="100" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+      <path d="M 654,1305 H 923 A 7,7 0 0 1 930,1312 V 1349 H 647 V 1312 A 7,7 0 0 1 654,1305 Z" fill="#0369a1"/>
+      <text x="788.5" y="1321" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«static class»</text>
+      <text x="788.5" y="1340" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Stages</text>
+      <text x="663" y="1371" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ All: StageConfig[] (3 stages)</text>
+      <text x="663" y="1390" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Count: int</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="647" y="1427" width="291" height="118" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+      <path d="M 654,1427 H 931 A 7,7 0 0 1 938,1434 V 1471 H 647 V 1434 A 7,7 0 0 1 654,1427 Z" fill="#0369a1"/>
+      <text x="792.5" y="1443" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«static class»</text>
+      <text x="792.5" y="1462" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">PlantCatalog</text>
+      <text x="663" y="1493" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ All: PlantDef[] (4 slots)</text>
+      <line x1="647" y1="1508" x2="938" y2="1508" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="663" y="1530" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Get(kind: PlantKind): PlantDef</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="1091" y="1145" width="330" height="156" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+      <path d="M 1098,1145 H 1414 A 7,7 0 0 1 1421,1152 V 1189 H 1091 V 1152 A 7,7 0 0 1 1098,1145 Z" fill="#0369a1"/>
+      <text x="1256.0" y="1161" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«abstract class»</text>
+      <text x="1256.0" y="1180" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">PlantDef</text>
+      <text x="1107" y="1211" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Kind: PlantKind, Name: string</text>
+      <text x="1107" y="1230" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Cost: int, Hp: float</text>
+      <text x="1107" y="1249" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Preview: Seg[] {abstract}</text>
+      <line x1="1091" y1="1264" x2="1421" y2="1264" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1107" y="1286" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ PlaceAt(world, row, col) {abstract}</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="1091" y="1346" width="299" height="108" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+      <path d="M 1098,1346 H 1383 A 7,7 0 0 1 1390,1353 V 1390 H 1091 V 1353 A 7,7 0 0 1 1098,1346 Z" fill="#0369a1"/>
+      <text x="1240.5" y="1362" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«abstract class»</text>
+      <text x="1240.5" y="1381" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">StandingPlantDef</text>
+      <line x1="1091" y1="1398" x2="1390" y2="1398" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1107" y="1420" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a"># CreatePlant(): Plant {abstract}</text>
+      <text x="1107" y="1439" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ PlaceAt(world, row, col)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="1414" y="1346" width="244" height="118" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+      <path d="M 1421,1346 H 1651 A 7,7 0 0 1 1658,1353 V 1390 H 1414 V 1353 A 7,7 0 0 1 1421,1346 Z" fill="#0369a1"/>
+      <text x="1536.0" y="1362" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="1536.0" y="1381" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">CherryBombDef</text>
+      <text x="1430" y="1412" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Preview: Seg[]</text>
+      <line x1="1414" y1="1427" x2="1658" y2="1427" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1430" y="1449" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ PlaceAt(world, row, col)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="1091" y="1509" width="416" height="175" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+      <path d="M 1098,1509 H 1500 A 7,7 0 0 1 1507,1516 V 1553 H 1091 V 1516 A 7,7 0 0 1 1098,1509 Z" fill="#0369a1"/>
+      <text x="1299.0" y="1525" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed classes»</text>
+      <text x="1299.0" y="1544" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">PeashooterDef / SunflowerDef / WallnutDef</text>
+      <text x="1107" y="1575" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">PeashooterDef (Cost: 100, Hp: 300) -&gt; Peashooter</text>
+      <text x="1107" y="1594" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">SunflowerDef  (Cost: 50,  Hp: 300) -&gt; Sunflower</text>
+      <text x="1107" y="1613" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">WallnutDef    (Cost: 50,  Hp: 4000) -&gt; Wallnut</text>
+      <line x1="1091" y1="1628" x2="1507" y2="1628" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1107" y="1650" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Preview: Seg[]</text>
+      <text x="1107" y="1669" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a"># CreatePlant(): Plant</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="1964" y="747" width="330" height="213" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 1971,747 H 2287 A 7,7 0 0 1 2294,754 V 791 H 1964 V 754 A 7,7 0 0 1 1971,747 Z" fill="#c2410c"/>
+      <text x="2129.0" y="763" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«abstract class»</text>
+      <text x="2129.0" y="782" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Plant</text>
+      <text x="1980" y="813" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b"># Timer: float</text>
+      <text x="1980" y="832" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Hp: float, MaxHp: float</text>
+      <text x="1980" y="851" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Hurt: float, IsDead: bool</text>
+      <text x="1980" y="870" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Sprite: Seg[] {abstract}</text>
+      <line x1="1964" y1="885" x2="2294" y2="885" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1980" y="907" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ TakeBite(damage)</text>
+      <text x="1980" y="926" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Update(world, row, col, dt)</text>
+      <text x="1980" y="945" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a"># Act(world, row, col, dt) {abstract}</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="1743" y="1015" width="244" height="118" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 1750,1015 H 1980 A 7,7 0 0 1 1987,1022 V 1059 H 1743 V 1022 A 7,7 0 0 1 1750,1015 Z" fill="#c2410c"/>
+      <text x="1865.0" y="1031" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="1865.0" y="1050" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Peashooter</text>
+      <text x="1759" y="1081" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Sprite: Seg[]</text>
+      <line x1="1743" y1="1096" x2="1987" y2="1096" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1759" y="1118" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a"># Act(world, row, col, dt)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2007" y="1015" width="244" height="118" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 2014,1015 H 2244 A 7,7 0 0 1 2251,1022 V 1059 H 2007 V 1022 A 7,7 0 0 1 2014,1015 Z" fill="#c2410c"/>
+      <text x="2129.0" y="1031" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2129.0" y="1050" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Sunflower</text>
+      <text x="2023" y="1081" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Sprite: Seg[]</text>
+      <line x1="2007" y1="1096" x2="2251" y2="1096" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2023" y="1118" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a"># Act(world, row, col, dt)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2271" y="1015" width="244" height="118" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 2278,1015 H 2508 A 7,7 0 0 1 2515,1022 V 1059 H 2271 V 1022 A 7,7 0 0 1 2278,1015 Z" fill="#c2410c"/>
+      <text x="2393.0" y="1031" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2393.0" y="1050" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Wallnut</text>
+      <text x="2287" y="1081" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Sprite: Seg[] (3 states)</text>
+      <line x1="2271" y1="1096" x2="2515" y2="1096" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2287" y="1118" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a"># Act(world, row, col, dt)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2563" y="747" width="220" height="100" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 2570,747 H 2776 A 7,7 0 0 1 2783,754 V 791 H 2563 V 754 A 7,7 0 0 1 2570,747 Z" fill="#c2410c"/>
+      <text x="2673.0" y="763" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«readonly record struct»</text>
+      <text x="2673.0" y="782" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">ZombieArmor</text>
+      <text x="2579" y="813" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Head: string</text>
+      <text x="2579" y="832" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Color: Rgb</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2807" y="747" width="276" height="213" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 2814,747 H 3076 A 7,7 0 0 1 3083,754 V 791 H 2807 V 754 A 7,7 0 0 1 2814,747 Z" fill="#c2410c"/>
+      <text x="2945.0" y="763" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«abstract class»</text>
+      <text x="2945.0" y="782" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Zombie</text>
+      <text x="2823" y="813" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Row: int, X: float</text>
+      <text x="2823" y="832" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Hp: float, MaxHp: float</text>
+      <text x="2823" y="851" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Speed: float, Phase: float</text>
+      <text x="2823" y="870" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Eating: bool, HasArmor: bool</text>
+      <text x="2823" y="889" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Armor: ZombieArmor?</text>
+      <line x1="2807" y1="904" x2="3083" y2="904" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2823" y="926" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ TakeHit(damage)</text>
+      <text x="2823" y="945" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Update(world, dt): bool</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="3107" y="747" width="346" height="89" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 3114,747 H 3446 A 7,7 0 0 1 3453,754 V 791 H 3107 V 754 A 7,7 0 0 1 3114,747 Z" fill="#c2410c"/>
+      <text x="3280.0" y="763" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«static class»</text>
+      <text x="3280.0" y="782" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">ZombieFactory</text>
+      <line x1="3107" y1="799" x2="3453" y2="799" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="3123" y="821" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Create(kind, row, speed, rng): Zombie</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2563" y="1015" width="260" height="118" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 2570,1015 H 2816 A 7,7 0 0 1 2823,1022 V 1059 H 2563 V 1022 A 7,7 0 0 1 2570,1015 Z" fill="#c2410c"/>
+      <text x="2693.0" y="1031" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2693.0" y="1050" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">NormalZombie</text>
+      <text x="2579" y="1081" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">MaxHp = 270f</text>
+      <line x1="2563" y1="1096" x2="2823" y2="1096" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2579" y="1118" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ NormalZombie(row, spd, ph)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2845" y="1015" width="244" height="137" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 2852,1015 H 3082 A 7,7 0 0 1 3089,1022 V 1059 H 2845 V 1022 A 7,7 0 0 1 2852,1015 Z" fill="#c2410c"/>
+      <text x="2967.0" y="1031" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2967.0" y="1050" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">ConeZombie</text>
+      <text x="2861" y="1081" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">MaxHp = 640f</text>
+      <text x="2861" y="1100" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Armor: ZombieArmor?</text>
+      <line x1="2845" y1="1115" x2="3089" y2="1115" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2861" y="1137" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ ConeZombie(row, spd, ph)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="3111" y="1015" width="260" height="137" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 3118,1015 H 3364 A 7,7 0 0 1 3371,1022 V 1059 H 3111 V 1022 A 7,7 0 0 1 3118,1015 Z" fill="#c2410c"/>
+      <text x="3241.0" y="1031" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="3241.0" y="1050" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">BucketZombie</text>
+      <text x="3127" y="1081" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">MaxHp = 1370f</text>
+      <text x="3127" y="1100" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Armor: ZombieArmor?</text>
+      <line x1="3111" y1="1115" x2="3371" y2="1115" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="3127" y="1137" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ BucketZombie(row, spd, ph)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="1863" y="1197" width="221" height="156" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 1870,1197 H 2077 A 7,7 0 0 1 2084,1204 V 1241 H 1863 V 1204 A 7,7 0 0 1 1870,1197 Z" fill="#c2410c"/>
+      <text x="1973.5" y="1213" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="1973.5" y="1232" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Pea</text>
+      <text x="1879" y="1263" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Row: int, X: float</text>
+      <text x="1879" y="1282" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ IsOutOfBounds: bool</text>
+      <line x1="1863" y1="1297" x2="2084" y2="1297" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1879" y="1319" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Advance(dt)</text>
+      <text x="1879" y="1338" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Hits(z: Zombie): bool</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2112" y="1197" width="276" height="137" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 2119,1197 H 2381 A 7,7 0 0 1 2388,1204 V 1241 H 2112 V 1204 A 7,7 0 0 1 2119,1197 Z" fill="#c2410c"/>
+      <text x="2250.0" y="1213" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2250.0" y="1232" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">Blast</text>
+      <text x="2128" y="1263" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Row: int, Col: int</text>
+      <text x="2128" y="1282" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Life: float, IsExpired: bool</text>
+      <line x1="2112" y1="1297" x2="2388" y2="1297" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2128" y="1319" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Update(dt)</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2416" y="1197" width="221" height="156" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 2423,1197 H 2630 A 7,7 0 0 1 2637,1204 V 1241 H 2416 V 1204 A 7,7 0 0 1 2423,1197 Z" fill="#c2410c"/>
+      <text x="2526.5" y="1213" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«sealed class»</text>
+      <text x="2526.5" y="1232" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">SkySun</text>
+      <text x="2432" y="1263" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Row: int, Col: int</text>
+      <text x="2432" y="1282" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Y: float, Life: float</text>
+      <text x="2432" y="1301" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Landed: bool</text>
+      <line x1="2416" y1="1316" x2="2637" y2="1316" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="2432" y="1338" font-size="11.5" font-family="Consolas, monospace" fill="#0f172a">+ Update(dt): bool</text>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="2665" y="1197" width="221" height="119" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+      <path d="M 2672,1197 H 2879 A 7,7 0 0 1 2886,1204 V 1241 H 2665 V 1204 A 7,7 0 0 1 2672,1197 Z" fill="#c2410c"/>
+      <text x="2775.5" y="1213" font-size="10.5" text-anchor="middle" fill="#e2e8f0">«readonly record struct»</text>
+      <text x="2775.5" y="1232" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">SpawnEntry</text>
+      <text x="2681" y="1263" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Time: float</text>
+      <text x="2681" y="1282" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Kind: ZombieKind</text>
+      <text x="2681" y="1301" font-size="11.5" font-family="Consolas, monospace" fill="#1e293b">+ Row: int, Final: bool</text>
+    </g>
+  </g>
+  <text x="45" y="1737" font-size="12.5" fill="#475569">※ 구조 요약: PvzScene(어댑터)이 GameWorld(도메인 상태), PlayerController(입력), BoardView/HudView(렌더링)를 분리하여 조율하며, Plant / Zombie / PlantDef 계층으로 다형성을 구현함.</text>
+</svg>
