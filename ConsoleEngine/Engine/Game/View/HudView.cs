@@ -7,11 +7,13 @@ internal sealed class HudView
 {
     private readonly BoardLayout _layout;
     private readonly GameWorld _world;
+    private readonly DevTools _dev;
 
-    public HudView(BoardLayout layout, GameWorld world)
+    public HudView(BoardLayout layout, GameWorld world, DevTools dev)
     {
         _layout = layout;
         _world = world;
+        _dev = dev;
     }
 
     public void Render(Renderer r, bool paused, PlantKind selected)
@@ -58,7 +60,7 @@ internal sealed class HudView
         int y = GridMetrics.HudRows + GridMetrics.BoardH;
         for (int row = y; row < r.Height; row++) Canvas.Fill(r, 0, row, r.Width, 1, Rgb.Black);
 
-        r.DrawText(_layout.Bx, y, "1~4 식물 선택   WASD/방향키 이동   Space/Enter 심기   P 일시정지", Rgb.Gray, Rgb.Black);
+        r.DrawText(_layout.Bx, y, "1~4 식물 선택   WASD/방향키 이동   Space/Enter 심기   C 삽   P 일시정지", Rgb.Gray, Rgb.Black);
         if (y + 1 < r.Height)
             r.DrawText(_layout.Bx, y + 1, "하늘에서 떨어진 태양 위로 커서를 옮기면 수집됩니다", Rgb.Yellow, Rgb.Black);
     }
@@ -79,7 +81,7 @@ internal sealed class HudView
 
         if (state == GameState.Playing && paused)
         {
-            DrawBox(r, midY, 7, new[] { "일시정지", "P / Esc : 계속하기", "X : 종료" },
+            DrawBox(r, midY, 7, new[] { "일시정지", "P / Esc : 계속하기", "X : 타이틀" },
                 new[] { Rgb.White, Rgb.Gray, Rgb.Gray });
             return;
         }
@@ -93,17 +95,33 @@ internal sealed class HudView
         switch (state)
         {
             case GameState.GameOver:
-                DrawBox(r, midY, 9, new[] { "게임 오버", "좀비가 집까지 도달했습니다!", "Enter : 재도전   X : 종료" },
-                    new[] { Rgb.Red, Rgb.White, Rgb.Gray });
+                DrawEndBox(r, midY, "게임 오버", Rgb.Red, "좀비가 집까지 도달했습니다!",
+                    "생존 시간", "Enter : 재도전   X : 타이틀");
                 break;
             case GameState.StageClear:
-                DrawBox(r, midY, 9, new[] { $"스테이지 {_world.StageIndex + 1} 클리어!", "마당을 지켜냈습니다", "Enter : 다음 스테이지   X : 종료" },
-                    new[] { Rgb.Green, Rgb.White, Rgb.Gray });
+                DrawEndBox(r, midY, $"스테이지 {_world.StageIndex + 1} 클리어!", Rgb.Green, "마당을 지켜냈습니다",
+                    "클리어 시간", "Enter : 다음 스테이지   X : 타이틀");
                 break;
             case GameState.Victory:
-                DrawBox(r, midY, 9, new[] { "모든 스테이지 클리어!", "당신이 진정한 정원사입니다", "Enter : 처음부터   X : 종료" },
-                    new[] { Rgb.Yellow, Rgb.White, Rgb.Gray });
+                DrawEndBox(r, midY, "모든 스테이지 클리어!", Rgb.Yellow, "당신이 진정한 정원사입니다",
+                    "클리어 시간", "Enter : 처음부터   X : 타이틀");
                 break;
         }
+    }
+
+    /// <summary>결과 창. 개발자 도구가 켜져 있으면 스테이지 소요 시간 줄이 추가된다.</summary>
+    private void DrawEndBox(Renderer r, int y, string title, Rgb titleColor, string subtitle,
+        string timeLabel, string prompt)
+    {
+        var lines = new List<string> { title, subtitle };
+        var colors = new List<Rgb> { titleColor, Rgb.White };
+        if (_dev.Enabled)
+        {
+            lines.Add($"[DEV] {timeLabel}  {DevTools.FormatTime(_world.Time)}");
+            colors.Add(Rgb.Cyan);
+        }
+        lines.Add(prompt);
+        colors.Add(Rgb.Gray);
+        DrawBox(r, y, 9, lines.ToArray(), colors.ToArray());
     }
 }

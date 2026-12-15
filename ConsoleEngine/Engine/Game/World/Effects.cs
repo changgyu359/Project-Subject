@@ -52,6 +52,13 @@ internal sealed class Effects
         _juice.AddTrauma(0.2f);
     }
 
+    public void PlantRemoved(int row, int col)
+    {
+        var (wx, wy) = _layout.ToJuice(col + 0.5f, row + 0.5f);
+        _juice.SpawnBurst(wx, wy, 8, 5f, Palette.Dirt, '.', 8f);
+        _juice.AddTrauma(0.06f);
+    }
+
     public void PeaHit(Pea p)
     {
         var (wx, wy) = _layout.ToJuice(p.X, p.Row + 0.5f);

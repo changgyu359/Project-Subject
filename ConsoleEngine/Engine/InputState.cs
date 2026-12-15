@@ -16,7 +16,9 @@ public enum GameAction
     Slot1,
     Slot2,
     Slot3,
-    Slot4
+    Slot4,
+    Shovel,
+    DevToggle
 }
 
 public static class VKey
@@ -39,7 +41,9 @@ public static class VKey
     public const int Num3 = 0x63;
     public const int Num4 = 0x64;
     public const int A = 0x41;
+    public const int C = 0x43;
     public const int D = 0x44;
+    public const int J = 0x4A;
     public const int P = 0x50;
     public const int S = 0x53;
     public const int W = 0x57;
@@ -129,6 +133,8 @@ public sealed class InputState
         Bind(GameAction.Slot2, VKey.D2, VKey.Num2);
         Bind(GameAction.Slot3, VKey.D3, VKey.Num3);
         Bind(GameAction.Slot4, VKey.D4, VKey.Num4);
+        Bind(GameAction.Shovel, VKey.C);
+        Bind(GameAction.DevToggle, VKey.J);
     }
 
     public void Update(float dt)

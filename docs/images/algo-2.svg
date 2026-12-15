@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="Pretendard, Malgun Gothic, Segoe UI, sans-serif">
+  <defs>
+    <filter id="sh2" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr2" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr2g" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="560" fill="#f8fafc" rx="12"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">알고리즘 ② 동일 행 최전방(최소 X) 우선 투사체 충돌 판정</text>
+  <text x="32" y="60" font-size="13" fill="#475569">PeaField.Update() &amp; ZombieHorde.FirstHitBy() — 겹쳐 있는 좀비들 중 가장 앞에 있는 1마리만 정확히 타격하는 절차</text>
+
+  <!-- Step 1: Advance & Bounds Check -->
+  <g transform="translate(32, 85)" filter="url(#sh2)">
+    <rect width="315" height="330" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="315" height="36" rx="10" fill="#334155"/>
+    <text x="157" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">1단계. 이동 및 화면 이탈 검사</text>
+    <text x="20" y="62" font-size="13" font-weight="600" fill="#1e293b">역순 순회하며 X += PeaSpeed × dt</text>
+    <text x="20" y="82" font-size="12" fill="#64748b">오른쪽 끝(9.6칸)을 넘어가면 리스트에서 제거</text>
+
+    <!-- Track diagram -->
+    <g transform="translate(20, 108)">
+      <rect x="0" y="0" width="230" height="54" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="12" y="22" font-size="12" font-weight="700" fill="#166534">마당 유효 범위 (X ≤ 9.6)</text>
+      <circle cx="85" cy="38" r="7" fill="#16a34a"/>
+      <line x1="95" y1="38" x2="145" y2="38" stroke="#16a34a" stroke-width="2" stroke-dasharray="3,2"/>
+      <circle cx="152" cy="38" r="7" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
+      <text x="118" y="32" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15803d">+5×dt</text>
+
+      <rect x="234" y="0" width="42" height="54" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="255" y="24" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">이탈</text>
+      <text x="255" y="40" font-size="10.5" text-anchor="middle" fill="#dc2626">삭제</text>
+    </g>
+
+    <rect x="20" y="190" width="275" height="118" rx="8" fill="#f1f5f9"/>
+    <text x="32" y="213" font-size="12" font-weight="700" fill="#334155">왜 역순 루프(i = Count-1 → 0)인가?</text>
+    <text x="32" y="234" font-size="11.5" fill="#475569">• 순회 도중 RemoveAt(i)로 완두콩을 삭제해도</text>
+    <text x="42" y="251" font-size="11.5" fill="#475569">아직 검사하지 않은 앞쪽 인덱스가 밀리지 않음</text>
+    <text x="32" y="272" font-size="11.5" fill="#475569">• Iterator 예외 방지 및 O(1) 꼬리 삭제 유리</text>
+  </g>
+
+  <line x1="354" y1="250" x2="394" y2="250" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arr2)"/>
+
+  <!-- Step 2: Hitbox & Frontmost Selection -->
+  <g transform="translate(402, 85)" filter="url(#sh2)">
+    <rect width="315" height="330" rx="10" fill="#ffffff" stroke="#fdba74" stroke-width="1.8"/>
+    <rect width="315" height="36" rx="10" fill="#ea580c"/>
+    <text x="157" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">2단계. 히트박스 &amp; 최전방 탐색</text>
+    <text x="20" y="62" font-size="13" font-weight="600" fill="#1e293b">같은 줄(Row) + 구간 [Z.X+0.3, Z.X+1.1]</text>
+    <text x="20" y="82" font-size="12" fill="#64748b">조건을 만족하는 좀비 중 X가 가장 작은 개체 선택</text>
+
+    <!-- Overlapping zombies hitbox illustration -->
+    <g transform="translate(20, 104)">
+      <rect x="0" y="0" width="275" height="84" rx="6" fill="#fff7ed" stroke="#fed7aa"/>
+      <!-- Pea -->
+      <circle cx="62" cy="42" r="8" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
+      <text x="62" y="22" font-size="11" font-weight="700" text-anchor="middle" fill="#15803d">Pea (X=3.6)</text>
+
+      <!-- Zombie A (Frontmost) -->
+      <rect x="52" y="28" width="76" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="90" y="49" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b45309">좀비 A (X=3.2)</text>
+      <text x="90" y="76" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">✓ 최전방 선택</text>
+
+      <!-- Zombie B (Behind, overlapping) -->
+      <rect x="115" y="32" width="76" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3,2"/>
+      <text x="153" y="53" font-size="11" text-anchor="middle" fill="#64748b">좀비 B (X=3.4)</text>
+      <text x="153" y="76" font-size="10.5" text-anchor="middle" fill="#64748b">후순위 제외</text>
+    </g>
+
+    <rect x="20" y="202" width="275" height="106" rx="8" fill="#fff7ed"/>
+    <text x="32" y="223" font-size="12" font-weight="700" fill="#9a3412">최전방(z.X &lt; hit.X) 비교가 필요한 이유</text>
+    <text x="32" y="243" font-size="11.5" fill="#7c2d12">• 이동 속도가 다른 좀비가 겹쳐 걸어올 때</text>
+    <text x="42" y="260" font-size="11.5" fill="#7c2d12">리스트 등록 순서가 아니라 실제 앞선 좀비가</text>
+    <text x="42" y="277" font-size="11.5" fill="#7c2d12">방패 역할을 하도록 원작 규칙을 재현함</text>
+  </g>
+
+  <line x1="724" y1="250" x2="764" y2="250" stroke="#059669" stroke-width="2.5" marker-end="url(#arr2g)"/>
+
+  <!-- Step 3: Damage, Armor Break & Kill -->
+  <g transform="translate(772, 85)" filter="url(#sh2)">
+    <rect width="315" height="330" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.8"/>
+    <rect width="315" height="36" rx="10" fill="#059669"/>
+    <text x="157" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">3단계. 피해 적용 및 상태 전이</text>
+    <text x="20" y="62" font-size="13" font-weight="600" fill="#1e293b">단일 타격 확정 후 투사체 즉시 소멸</text>
+    <text x="20" y="82" font-size="12" fill="#64748b">1발이 여러 좀비를 관통하지 않도록 즉시 삭제</text>
+
+    <!-- State transition boxes -->
+    <g transform="translate(20, 102)">
+      <rect x="0" y="0" width="275" height="38" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+      <text x="14" y="24" font-size="12" font-weight="600" fill="#166534">1) hit.TakeHit(20f) → Hp 차감 &amp; 흰색 점멸</text>
+
+      <rect x="0" y="46" width="275" height="38" rx="6" fill="#fef3c7" stroke="#fcd34d"/>
+      <text x="14" y="70" font-size="12" font-weight="600" fill="#92400e">2) Hp ≤ 270f 도달 시 콘/양동이 방어구 파손</text>
+
+      <rect x="0" y="92" width="275" height="38" rx="6" fill="#fee2e2" stroke="#fca5a5"/>
+      <text x="14" y="116" font-size="12" font-weight="600" fill="#991b1b">3) Hp ≤ 0f 이면 Horde.Kill(hit) &amp; 처치수 +1</text>
+    </g>
+
+    <rect x="20" y="245" width="275" height="63" rx="8" fill="#ecfdf5"/>
+    <text x="32" y="266" font-size="12" font-weight="700" fill="#065f46">연출 연동 (Effects.PeaHit / ZombieKilled)</text>
+    <text x="32" y="285" font-size="11.5" fill="#047857">• 피격 파편 파티클 3개 + 처치 시 흔들림(Trauma)</text>
+  </g>
+
+  <!-- Bottom Complexity & Comparison Bar -->
+  <g transform="translate(32, 435)" filter="url(#sh2)">
+    <rect width="1055" height="98" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">성능 및 정확성 설계 요약 — PeaField.Update(world, dt)</text>
+    <text x="20" y="52" font-size="12.5" fill="#334155">• <tspan font-weight="700">시간 복잡도:</tspan> 발사된 완두콩 수 P, 활성 좀비 수 Z에 대해 프레임당 <tspan font-weight="700" fill="#2563eb">O(P × Z)</tspan> (콘솔 격자 규모 P ≤ 45, Z ≤ 26이므로 1프레임당 최대 ~1,170회 연산으로 매우 빠름)</text>
+    <text x="20" y="76" font-size="12.5" fill="#334155">• <tspan font-weight="700">조기 필터링:</tspan> <tspan font-family="Consolas, monospace">z.Row == Row</tspan> 정수 비교를 먼저 수행해 다른 줄의 좀비는 부동소수점 범위 연산을 건너뜀</text>
+  </g>
+</svg>

@@ -13,15 +13,20 @@ internal sealed class PvzScene : IGameScene
     private PlayerController _player = null!;
     private BoardView _board = null!;
     private HudView _hud = null!;
+    private readonly DevTools _dev = new();
+    private readonly TitleScreen _title;
+    private bool _onTitle = true;
+
+    public PvzScene() => _title = new TitleScreen(_dev);
 
     public void Initialize(EngineContext ctx)
     {
         _layout = new BoardLayout();
         _world = new GameWorld(ctx.Juice, _layout);
-        _player = new PlayerController(_world);
+        _player = new PlayerController(_world, ReturnToTitle);
         _board = new BoardView(_layout, _world);
-        _hud = new HudView(_layout, _world);
-        StartStage(ctx, 0);
+        _hud = new HudView(_layout, _world, _dev);
+        // 게임은 타이틀에서 '게임 시작'을 고를 때 시작된다.
     }
 
     private void StartStage(EngineContext ctx, int index)
@@ -34,6 +39,22 @@ internal sealed class PvzScene : IGameScene
     public void UpdateUi(EngineContext ctx, float dt)
     {
         _layout.UpdateOrigin(ctx.Renderer.Width);
+
+        if (_onTitle)
+        {
+            switch (_title.Update(ctx.Input))
+            {
+                case TitleChoice.Start:
+                    _onTitle = false;
+                    StartStage(ctx, _dev.ResolveStartStage());
+                    break;
+                case TitleChoice.Quit:
+                    ctx.QuitRequested = true;
+                    break;
+            }
+            return;
+        }
+
         _world.Sun.Tick(dt);
 
         if (_world.State == GameState.Playing)
@@ -42,12 +63,24 @@ internal sealed class PvzScene : IGameScene
             UpdateEndScreen(ctx, dt);
     }
 
-    public void UpdateWorld(EngineContext ctx, float dt) => _world.Update(dt);
+    public void UpdateWorld(EngineContext ctx, float dt)
+    {
+        if (_onTitle) return;
+        _world.Update(dt);
+    }
 
     public void Render(EngineContext ctx)
     {
         Renderer r = ctx.Renderer;
         _layout.UpdateOrigin(r.Width);
+
+        if (_onTitle)
+        {
+            r.Clear(Rgb.Black);
+            _title.Render(r, ctx.Juice.TotalTime);
+            return;
+        }
+
         _layout.ApplyShake(ctx.Camera);
 
         r.Clear(Rgb.Black);
@@ -74,7 +107,14 @@ internal sealed class PvzScene : IGameScene
         }
         else if (ctx.Input.WasPressed(GameAction.Cancel))
         {
-            ctx.QuitRequested = true;
+            ReturnToTitle(ctx);
         }
+    }
+
+    private void ReturnToTitle(EngineContext ctx)
+    {
+        _onTitle = true;
+        ctx.Paused = false;
+        _world.Juice.Reset();   // 남은 파티클/흔들림 정리
     }
 }

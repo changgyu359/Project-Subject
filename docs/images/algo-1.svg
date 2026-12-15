@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="Pretendard, Malgun Gothic, Segoe UI, sans-serif">
+  <defs>
+    <filter id="sh1" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr1" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr1g" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="560" fill="#f8fafc" rx="12"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0f172a">알고리즘 ① 셔플 백(Fisher-Yates Shuffle Bag) 기반 좀비 줄 배정</text>
+  <text x="32" y="60" font-size="13" fill="#475569">SpawnSchedule.NextRow() — 단순 랜덤의 "같은 줄 연속 등장 편중"을 막고 5개 줄에 고르게 좀비를 배치하는 절차</text>
+
+  <!-- Step 1: Before (Empty Bag -> Fill 0..4) -->
+  <g transform="translate(32, 85)" filter="url(#sh1)">
+    <rect width="315" height="330" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="315" height="36" rx="10" fill="#334155"/>
+    <text x="157" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">1단계. 가방 채우기 (초기 상태)</text>
+    <text x="20" y="62" font-size="13" font-weight="600" fill="#1e293b">가방(_bag)이 비어 있으면 0~4번 줄 삽입</text>
+    <text x="20" y="82" font-size="12" fill="#64748b">마당의 총 5개 행(Row 0 ~ Row 4)을 순서대로 등록</text>
+
+    <!-- Array boxes 0..4 -->
+    <g transform="translate(22, 108)">
+      <rect x="0" y="0" width="48" height="48" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="24" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#1d4ed8">0</text>
+      <text x="24" y="65" font-size="11" text-anchor="middle" fill="#64748b">1행</text>
+
+      <rect x="55" y="0" width="48" height="48" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="79" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#1d4ed8">1</text>
+      <text x="79" y="65" font-size="11" text-anchor="middle" fill="#64748b">2행</text>
+
+      <rect x="110" y="0" width="48" height="48" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="134" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#1d4ed8">2</text>
+      <text x="134" y="65" font-size="11" text-anchor="middle" fill="#64748b">3행</text>
+
+      <rect x="165" y="0" width="48" height="48" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="189" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#1d4ed8">3</text>
+      <text x="189" y="65" font-size="11" text-anchor="middle" fill="#64748b">4행</text>
+
+      <rect x="220" y="0" width="48" height="48" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="244" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#1d4ed8">4</text>
+      <text x="244" y="65" font-size="11" text-anchor="middle" fill="#64748b">5행</text>
+    </g>
+
+    <rect x="20" y="205" width="275" height="102" rx="8" fill="#f1f5f9"/>
+    <text x="32" y="227" font-size="12" font-weight="700" fill="#334155">왜 단순 Random.Next(5)를 쓰지 않나?</text>
+    <text x="32" y="247" font-size="11.5" fill="#475569">• 단순 난수는 [2행, 2행, 2행]처럼 한 줄에만</text>
+    <text x="42" y="264" font-size="11.5" fill="#475569">좀비가 몰리는 불공정한 상황이 발생함</text>
+    <text x="32" y="284" font-size="11.5" fill="#475569">• 고정 시드(1000 + stage*17)로 재현성 보장</text>
+  </g>
+
+  <line x1="354" y1="250" x2="394" y2="250" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr1)"/>
+
+  <!-- Step 2: Fisher-Yates Shuffle -->
+  <g transform="translate(402, 85)" filter="url(#sh1)">
+    <rect width="315" height="330" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+    <rect width="315" height="36" rx="10" fill="#2563eb"/>
+    <text x="157" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">2단계. 피셔-예이츠 섞기 (O(R))</text>
+    <text x="20" y="62" font-size="13" font-weight="600" fill="#1e293b">뒤에서 앞으로 무작위 위치와 교환(Swap)</text>
+    <text x="20" y="82" font-size="12" fill="#64748b">i = 4 → 1 순서로 j ∈ [0..i] 선택 후 맞바꿈</text>
+
+    <!-- Shuffled array -->
+    <g transform="translate(22, 108)">
+      <rect x="0" y="0" width="48" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="24" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#1e40af">3</text>
+
+      <rect x="55" y="0" width="48" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="79" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#1e40af">0</text>
+
+      <rect x="110" y="0" width="48" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="134" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#1e40af">4</text>
+
+      <rect x="165" y="0" width="48" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="189" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#1e40af">1</text>
+
+      <rect x="220" y="0" width="48" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="244" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#b45309">2</text>
+      <text x="244" y="65" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">끝(Pop)</text>
+    </g>
+
+    <!-- Swap arc -->
+    <path d="M 46 105 Q 145 78 244 105" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="157" y="92" font-size="11" font-weight="600" text-anchor="middle" fill="#b45309">Swap(_bag[i], _bag[j])</text>
+
+    <rect x="20" y="205" width="275" height="102" rx="8" fill="#eff6ff"/>
+    <text x="32" y="227" font-size="12" font-weight="700" fill="#1e40af">알고리즘 핵심 특징</text>
+    <text x="32" y="247" font-size="11.5" fill="#1e3a8a">• 모든 순열(5! = 120가지)이 동일한 확률로 생성</text>
+    <text x="32" y="267" font-size="11.5" fill="#1e3a8a">• 추가 배열 할당 없이 제자리(In-place) 교환</text>
+    <text x="32" y="287" font-size="11.5" fill="#1e3a8a">• 줄 수 R=5이므로 단 4번의 교환으로 완료</text>
+  </g>
+
+  <line x1="724" y1="250" x2="764" y2="250" stroke="#059669" stroke-width="2.5" marker-end="url(#arr1g)"/>
+
+  <!-- Step 3: After (Pop & Spawn on 5x9 Lawn) -->
+  <g transform="translate(772, 85)" filter="url(#sh1)">
+    <rect width="315" height="330" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.8"/>
+    <rect width="315" height="36" rx="10" fill="#059669"/>
+    <text x="157" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">3단계. 끝에서 꺼내기 &amp; 리필</text>
+    <text x="20" y="62" font-size="13" font-weight="600" fill="#1e293b">O(1)로 끝 원소 꺼내 마당 줄에 배정</text>
+    <text x="20" y="82" font-size="12" fill="#64748b">5마리마다 모든 줄이 정확히 1번씩 선택됨</text>
+
+    <!-- Mini 5-row lawn visualization -->
+    <g transform="translate(22, 100)">
+      <rect x="0" y="0" width="270" height="22" rx="4" fill="#dcfce7" stroke="#86efac"/>
+      <text x="10" y="15" font-size="11.5" font-weight="600" fill="#166534">Row 0 (2번째 등장)</text>
+      <text x="255" y="15" font-size="11.5" font-weight="700" text-anchor="end" fill="#15803d">🧟</text>
+
+      <rect x="0" y="26" width="270" height="22" rx="4" fill="#f0fdf4" stroke="#bbf7d0"/>
+      <text x="10" y="41" font-size="11.5" font-weight="600" fill="#166534">Row 1 (4번째 등장)</text>
+      <text x="255" y="41" font-size="11.5" font-weight="700" text-anchor="end" fill="#15803d">🧟</text>
+
+      <rect x="0" y="52" width="270" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="10" y="67" font-size="11.5" font-weight="700" fill="#b45309">Row 2 ← 1번째 Pop 선택!</text>
+      <text x="255" y="67" font-size="11.5" font-weight="700" text-anchor="end" fill="#b45309">🧟</text>
+
+      <rect x="0" y="78" width="270" height="22" rx="4" fill="#f0fdf4" stroke="#bbf7d0"/>
+      <text x="10" y="93" font-size="11.5" font-weight="600" fill="#166534">Row 3 (5번째 등장)</text>
+      <text x="255" y="93" font-size="11.5" font-weight="700" text-anchor="end" fill="#15803d">🧟</text>
+
+      <rect x="0" y="104" width="270" height="22" rx="4" fill="#dcfce7" stroke="#86efac"/>
+      <text x="10" y="119" font-size="11.5" font-weight="600" fill="#166534">Row 4 (3번째 등장)</text>
+      <text x="255" y="119" font-size="11.5" font-weight="700" text-anchor="end" fill="#15803d">🧟</text>
+    </g>
+
+    <rect x="20" y="242" width="275" height="65" rx="8" fill="#ecfdf5"/>
+    <text x="32" y="263" font-size="12" font-weight="700" fill="#065f46">결과 (Before → After)</text>
+    <text x="32" y="282" font-size="11.5" fill="#047857">• 한 줄에 최대 2연속까지만 허용 (가방 경계)</text>
+    <text x="32" y="298" font-size="11.5" fill="#047857">• 가방이 비면 1단계로 돌아가 자동 재충전</text>
+  </g>
+
+  <!-- Bottom Timeline Bar for SpawnSchedule.Build -->
+  <g transform="translate(32, 435)" filter="url(#sh1)">
+    <rect width="1055" height="98" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">전체 일정 생성 흐름 — SpawnSchedule.Build(cfg, stageIndex)</text>
+    <line x1="40" y1="62" x2="1015" y2="62" stroke="#94a3b8" stroke-width="2"/>
+
+    <circle cx="70" cy="62" r="7" fill="#3b82f6"/>
+    <text x="70" y="48" font-size="11.5" font-weight="600" text-anchor="middle" fill="#1e293b">t = FirstDelay</text>
+    <text x="70" y="84" font-size="11" text-anchor="middle" fill="#475569">첫 좀비(Normal 고정)</text>
+
+    <circle cx="330" cy="62" r="7" fill="#3b82f6"/>
+    <text x="330" y="48" font-size="11.5" font-weight="600" text-anchor="middle" fill="#1e293b">일반 웨이브 진행</text>
+    <text x="330" y="84" font-size="11" text-anchor="middle" fill="#475569">간격 선형 감소 (Start → End)</text>
+
+    <circle cx="620" cy="62" r="7" fill="#f59e0b"/>
+    <text x="620" y="48" font-size="11.5" font-weight="600" text-anchor="middle" fill="#b45309">+12초 휴식</text>
+    <text x="620" y="84" font-size="11" text-anchor="middle" fill="#475569">마지막 습격 전 정비 시간</text>
+
+    <circle cx="880" cy="62" r="8" fill="#ef4444"/>
+    <text x="880" y="48" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">Final Wave (0.5초 간격)</text>
+    <text x="880" y="84" font-size="11" text-anchor="middle" fill="#475569">대규모 동시 압박 배치</text>
+  </g>
+</svg>

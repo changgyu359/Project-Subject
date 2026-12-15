@@ -17,8 +17,13 @@ internal sealed class PlayerController
     private const float RepeatInterval = 0.07f;
 
     private readonly GameWorld _world;
+    private readonly Action<EngineContext> _returnToTitle;
 
-    public PlayerController(GameWorld world) => _world = world;
+    public PlayerController(GameWorld world, Action<EngineContext> returnToTitle)
+    {
+        _world = world;
+        _returnToTitle = returnToTitle;
+    }
 
     public PlantKind Selected { get; private set; } = PlantKind.Peashooter;
 
@@ -31,7 +36,7 @@ internal sealed class PlayerController
         if (input.WasPressed(GameAction.Pause)) { ctx.Paused = !ctx.Paused; return; }
         if (ctx.Paused)
         {
-            if (input.WasPressed(GameAction.Cancel)) ctx.QuitRequested = true;
+            if (input.WasPressed(GameAction.Cancel)) _returnToTitle(ctx);
             return;
         }
 
@@ -46,6 +51,9 @@ internal sealed class PlayerController
 
         if (input.WasPressed(GameAction.Confirm) || input.WasPressed(GameAction.Action))
             TryPlant();
+
+        if (input.WasPressed(GameAction.Shovel))
+            TryDig();
     }
 
     private void TryPlant()
@@ -58,6 +66,20 @@ internal sealed class PlayerController
 
         _world.Sun.Spend(def.Cost);
         def.PlaceAt(_world, row, col);
+    }
+
+    /// <summary>삽: 커서 칸의 식물을 치운다. (환불 없음)</summary>
+    private void TryDig()
+    {
+        int row = _world.Cursor.Row, col = _world.Cursor.Col;
+        if (_world.Lawn.IsEmpty(row, col))
+        {
+            _world.Fx.Warn(col, row, "치울 식물이 없어요");
+            return;
+        }
+
+        _world.Lawn.Remove(row, col);
+        _world.Fx.PlantRemoved(row, col);
     }
 
     private void Reject(string message)
