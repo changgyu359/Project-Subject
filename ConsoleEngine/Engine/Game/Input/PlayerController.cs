@@ -41,7 +41,7 @@ internal sealed class PlayerController
         }
 
         foreach (var (action, kind) in SlotKeys)
-            if (input.WasPressed(action)) Selected = kind;
+            if (input.WasPressed(action)) SelectSlot(kind);
 
         PlayerCursor cursor = _world.Cursor;
         if (input.Repeat(GameAction.Left, RepeatDelay, RepeatInterval)) cursor.MoveLeft();
@@ -54,6 +54,12 @@ internal sealed class PlayerController
 
         if (input.WasPressed(GameAction.Shovel))
             TryDig();
+    }
+
+    private void SelectSlot(PlantKind kind)
+    {
+        if (_world.Unlocks.IsUnlocked(kind)) Selected = kind;
+        else _world.Fx.Warn(_world.Cursor.Col, _world.Cursor.Row, "아직 잠겨 있어요");
     }
 
     private void TryPlant()

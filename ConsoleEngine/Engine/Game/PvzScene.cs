@@ -29,9 +29,10 @@ internal sealed class PvzScene : IGameScene
         // 게임은 타이틀에서 '게임 시작'을 고를 때 시작된다.
     }
 
-    private void StartStage(EngineContext ctx, int index)
+    private void StartStage(EngineContext ctx, int index, bool newRun = false)
     {
-        _world.StartStage(index);
+        if (newRun) _world.StartRun(index);   // 새 판: 해금 초기화
+        else _world.StartStage(index);
         _player.Reset();
         ctx.Paused = false;
     }
@@ -46,7 +47,7 @@ internal sealed class PvzScene : IGameScene
             {
                 case TitleChoice.Start:
                     _onTitle = false;
-                    StartStage(ctx, _dev.ResolveStartStage());
+                    StartStage(ctx, _dev.ResolveStartStage(), newRun: true);
                     break;
                 case TitleChoice.Quit:
                     ctx.QuitRequested = true;
@@ -103,7 +104,7 @@ internal sealed class PvzScene : IGameScene
                 GameState.GameOver => _world.StageIndex,         // 같은 스테이지 재도전
                 _ => 0,                                          // 최종 승리 → 처음부터
             };
-            StartStage(ctx, next);
+            StartStage(ctx, next, newRun: _world.State == GameState.Victory);
         }
         else if (ctx.Input.WasPressed(GameAction.Cancel))
         {

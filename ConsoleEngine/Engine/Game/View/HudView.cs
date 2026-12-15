@@ -43,6 +43,15 @@ internal sealed class HudView
     private void DrawCard(Renderer r, int slot, PlantDef def, PlantKind selected)
     {
         int x = _layout.Bx + slot * 18;
+
+        if (!_world.Unlocks.IsUnlocked(def.Kind))
+        {
+            Canvas.Fill(r, x, 1, 16, 2, Palette.LockedCard);
+            r.DrawText(x + 1, 1, $"{slot + 1} ???", Rgb.Gray, Palette.LockedCard);
+            r.DrawText(x + 1, 2, "  잠김", Rgb.Gray, Palette.LockedCard);
+            return;
+        }
+
         bool isSelected = def.Kind == selected;
         bool affordable = _world.Sun.CanAfford(def.Cost);
 
@@ -100,7 +109,7 @@ internal sealed class HudView
                 break;
             case GameState.StageClear:
                 DrawEndBox(r, midY, $"스테이지 {_world.StageIndex + 1} 클리어!", Rgb.Green, "마당을 지켜냈습니다",
-                    "클리어 시간", "Enter : 다음 스테이지   X : 타이틀");
+                    "클리어 시간", "Enter : 다음 스테이지   X : 타이틀", UnlockLine());
                 break;
             case GameState.Victory:
                 DrawEndBox(r, midY, "모든 스테이지 클리어!", Rgb.Yellow, "당신이 진정한 정원사입니다",
@@ -109,12 +118,20 @@ internal sealed class HudView
         }
     }
 
-    /// <summary>결과 창. 개발자 도구가 켜져 있으면 스테이지 소요 시간 줄이 추가된다.</summary>
+    private string? UnlockLine() =>
+        _world.NewlyUnlocked is { } kind ? $"** 새 식물 획득: {PlantCatalog.Get(kind).Name}! **" : null;
+
+    /// <summary>결과 창. 보상 줄(있을 때)과 개발자 도구 시간 줄(켜져 있을 때)이 추가된다.</summary>
     private void DrawEndBox(Renderer r, int y, string title, Rgb titleColor, string subtitle,
-        string timeLabel, string prompt)
+        string timeLabel, string prompt, string? extraLine = null)
     {
         var lines = new List<string> { title, subtitle };
         var colors = new List<Rgb> { titleColor, Rgb.White };
+        if (extraLine != null)
+        {
+            lines.Add(extraLine);
+            colors.Add(Rgb.Yellow);
+        }
         if (_dev.Enabled)
         {
             lines.Add($"[DEV] {timeLabel}  {DevTools.FormatTime(_world.Time)}");
@@ -122,6 +139,8 @@ internal sealed class HudView
         }
         lines.Add(prompt);
         colors.Add(Rgb.Gray);
-        DrawBox(r, y, 9, lines.ToArray(), colors.ToArray());
+
+        int h = Math.Max(9, lines.Count * 2 + 1);
+        DrawBox(r, y - (h - 9) / 2, h, lines.ToArray(), colors.ToArray());
     }
 }

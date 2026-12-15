@@ -37,6 +37,7 @@ internal sealed class GameWorld
     public SkySunField SkySuns { get; }
     public List<Blast> Blasts { get; } = new();
     public Banner Banner { get; } = new();
+    public UnlockProgress Unlocks { get; } = new();
 
     // 진행 상태
     public GameState State { get; private set; }
@@ -44,9 +45,18 @@ internal sealed class GameWorld
     public StageConfig Stage { get; private set; } = Stages.All[0];
     public float Time { get; private set; }
     public float EndTimer { get; set; }
+    public PlantKind? NewlyUnlocked { get; private set; }   // 방금 클리어로 얻은 식물 (결과 창 표시용)
 
     public bool IsLastStage => StageIndex == Stages.Count - 1;
 
+    /// <summary>새 판 시작(타이틀/최종 승리 후): 해금 상태를 stageIndex 기준으로 초기화한다.</summary>
+    public void StartRun(int index)
+    {
+        Unlocks.ResetForStage(index);
+        StartStage(index);
+    }
+
+    /// <summary>스테이지 시작(다음 스테이지/재도전): 해금 상태는 유지한다.</summary>
     public void StartStage(int index)
     {
         StageIndex = index;
@@ -62,6 +72,7 @@ internal sealed class GameWorld
         EndTimer = 0f;
         _finalAnnounced = false;
         Banner.Show($"스테이지 {index + 1}  -  {Stage.Name}", Rgb.Yellow, Balance.StageBannerTime);
+        NewlyUnlocked = null;
         State = GameState.Playing;
         Juice.Reset();
         _schedule.Build(Stage, index);
@@ -139,6 +150,7 @@ internal sealed class GameWorld
 
         State = IsLastStage ? GameState.Victory : GameState.StageClear;
         EndTimer = 0f;
+        NewlyUnlocked = Unlocks.Unlock(Stage);
         Fx.StageCleared();
     }
 }
