@@ -14,6 +14,12 @@ internal static class Balance
     public const float SkySunLife = 8f;           // 착지 후 사라지기까지
     public const float SkySunStartY = -1.5f;
 
+    // 강화 식물 (같은 식물을 한 번 더 심으면 강화)
+    public const int RepeaterShots = 2;               // 리피터: 한 번에 발사하는 완두콩 수
+    public const float RepeaterShotSpacing = 0.3f;    // 두 번째 콩이 첫 콩 뒤로 떨어진 거리(칸)
+    public const int TwinSunflowerAmount = 50;        // 트윈해바라기가 한 번에 만드는 태양
+    public const float TallnutHpMultiplier = 2f;      // 키다리 호두 체력 배수
+
     // 완두콩
     public const float PeaInterval = 1.5f;
     public const float PeaDamage = 20f;

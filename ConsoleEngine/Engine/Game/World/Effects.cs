@@ -52,6 +52,14 @@ internal sealed class Effects
         _juice.AddTrauma(0.2f);
     }
 
+    public void PlantUpgraded(int row, int col)
+    {
+        var (wx, wy) = _layout.ToJuice(col + 0.5f, row + 0.5f);
+        _juice.SpawnText(wx, wy, "강화!", Rgb.Yellow);
+        _juice.SpawnBurst(wx, wy, 16, 8f, Rgb.Yellow, '+', 4f);
+        _juice.AddTrauma(0.1f);
+    }
+
     public void PlantRemoved(int row, int col)
     {
         var (wx, wy) = _layout.ToJuice(col + 0.5f, row + 0.5f);

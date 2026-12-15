@@ -61,11 +61,27 @@ internal sealed class PlayerController
         PlantDef def = PlantCatalog.Get(Selected);
         int row = _world.Cursor.Row, col = _world.Cursor.Col;
 
-        if (!_world.Lawn.IsEmpty(row, col)) { Reject("이미 식물이 있어요"); return; }
+        Plant? existing = _world.Lawn[row, col];
+
+        if (existing == null)
+        {
+            if (!_world.Sun.CanAfford(def.Cost)) { Reject("태양이 부족해요"); return; }
+
+            _world.Sun.Spend(def.Cost);
+            def.PlaceAt(_world, row, col);
+            return;
+        }
+
+        // 이미 식물이 있는 칸: 같은 식물을 한 번 더 심으면 강화 (체리폭탄은 칸에 남지 않으므로 해당 없음)
+        if (existing.Kind != def.Kind) { Reject("이미 식물이 있어요"); return; }
+        if (!existing.CanUpgrade) { Reject("이미 최대로 강화됐어요"); return; }
         if (!_world.Sun.CanAfford(def.Cost)) { Reject("태양이 부족해요"); return; }
 
         _world.Sun.Spend(def.Cost);
-        def.PlaceAt(_world, row, col);
+        Plant upgraded = existing.CreateUpgrade();   // 이전 체력과 무관하게 풀 체력
+        upgraded.InheritTimer(existing);
+        _world.Lawn.Place(row, col, upgraded);
+        _world.Fx.PlantUpgraded(row, col);
     }
 
     /// <summary>삽: 커서 칸의 식물을 치운다. (환불 없음)</summary>

@@ -62,7 +62,7 @@ internal sealed class HudView
 
         r.DrawText(_layout.Bx, y, "1~4 식물 선택   WASD/방향키 이동   Space/Enter 심기   C 삽   P 일시정지", Rgb.Gray, Rgb.Black);
         if (y + 1 < r.Height)
-            r.DrawText(_layout.Bx, y + 1, "하늘에서 떨어진 태양 위로 커서를 옮기면 수집됩니다", Rgb.Yellow, Rgb.Black);
+            r.DrawText(_layout.Bx, y + 1, "같은 식물을 겹쳐 심으면 강화됩니다 / 떨어진 태양 위에 커서를 두면 수집", Rgb.Yellow, Rgb.Black);
     }
 
     private void DrawBox(Renderer r, int y, int h, string[] lines, Rgb[] colors)

@@ -18,6 +18,41 @@ internal static class PlantArt
         new("  _||_  ", new Rgb(60, 160, 80)),
     };
 
+    public static readonly Seg[] Repeater =
+    {
+        new(" ,---.  ", new Rgb(70, 170, 110)),
+        new("( >o<)>>", new Rgb(150, 255, 150)),
+        new("  _||_  ", new Rgb(50, 140, 90)),
+    };
+
+    public static readonly Seg[] TwinSunflower =
+    {
+        new(" \\|/\\|/ ", new Rgb(255, 235, 120)),
+        new("(oo)(oo)", new Rgb(255, 205, 50)),
+        new("  ||||  ", new Rgb(60, 160, 80)),
+    };
+
+    public static readonly Seg[] TallnutFull =
+    {
+        new(" .====. ", new Rgb(205, 175, 115)),
+        new("( o  o )", new Rgb(205, 175, 115)),
+        new(" `====' ", new Rgb(205, 175, 115)),
+    };
+
+    public static readonly Seg[] TallnutCracked =
+    {
+        new(" .==/=. ", new Rgb(180, 145, 90)),
+        new("( o  o )", new Rgb(180, 145, 90)),
+        new(" `=\\=-' ", new Rgb(180, 145, 90)),
+    };
+
+    public static readonly Seg[] TallnutBroken =
+    {
+        new(" /\\/==. ", new Rgb(145, 110, 70)),
+        new("( x/ o )", new Rgb(145, 110, 70)),
+        new(" `\\==/' ", new Rgb(145, 110, 70)),
+    };
+
     public static readonly Seg[] CherryBomb =
     {
         new("  \\/  ", new Rgb(80, 200, 90)),

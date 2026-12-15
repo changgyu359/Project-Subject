@@ -9,8 +9,12 @@ internal sealed class PeaField
 
     public void Clear() => _peas.Clear();
 
-    public void Fire(int row, int col) =>
-        _peas.Add(new Pea(row, col + Balance.PeaMuzzleOffset));
+    /// <param name="shots">한 번에 발사하는 콩 수. 2발 이상이면 뒤로 간격을 두고 줄지어 날아간다.</param>
+    public void Fire(int row, int col, int shots = 1)
+    {
+        for (int i = 0; i < shots; i++)
+            _peas.Add(new Pea(row, col + Balance.PeaMuzzleOffset - i * Balance.RepeaterShotSpacing));
+    }
 
     public void Update(GameWorld world, float dt)
     {
