@@ -11,6 +11,10 @@ internal sealed class GameWorld
     private readonly SpawnSchedule _schedule = new();
     private bool _finalAnnounced;
 
+    // 식물 이어받기: 스테이지를 시작할 때의 배치 / 마지막으로 클리어했을 때의 배치
+    private List<PlantSlot> _startLayout = new();
+    private List<PlantSlot> _clearedLayout = new();
+
     public GameWorld(Juice juice, BoardLayout layout)
     {
         Juice = juice;
@@ -47,12 +51,31 @@ internal sealed class GameWorld
 
     public bool IsLastStage => StageIndex == Stages.Count - 1;
 
-    public void StartStage(int index)
+    /// <summary>새 판(타이틀/최종 승리 후): 빈 마당에서 시작.</summary>
+    public void StartRun(int index)
+    {
+        _startLayout = new List<PlantSlot>();
+        _clearedLayout = new List<PlantSlot>();
+        StartStage(index);
+    }
+
+    /// <summary>다음 스테이지: 방금 클리어한 마당의 식물을 풀 체력으로 이어받는다.</summary>
+    public void StartNextStage()
+    {
+        _startLayout = _clearedLayout;
+        StartStage(StageIndex + 1);
+    }
+
+    /// <summary>재도전: 이 스테이지를 시작했을 때의 배치로 되돌아간다.</summary>
+    public void RetryStage() => StartStage(StageIndex);
+
+    private void StartStage(int index)
     {
         StageIndex = index;
         Stage = Stages.All[index];
         Sun.Reset();
         Lawn.Clear();
+        Lawn.Restore(_startLayout);
         Horde.Clear();
         Peas.Clear();
         Blasts.Clear();
@@ -139,6 +162,7 @@ internal sealed class GameWorld
 
         State = IsLastStage ? GameState.Victory : GameState.StageClear;
         EndTimer = 0f;
+        _clearedLayout = Lawn.Capture();
         Fx.StageCleared();
     }
 }

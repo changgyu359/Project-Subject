@@ -18,7 +18,11 @@ internal abstract class Plant
     public float HpRatio => Hp / MaxHp;
     public bool IsDead => Hp <= 0f;
 
+    public abstract PlantKind Kind { get; }
     public abstract Seg[] Sprite { get; }
+
+    /// <summary>다음 스테이지로 이어질 때 새로 만든 식물에 적용할 보정.</summary>
+    public virtual void OnCarriedOver() { }
 
     public void TakeBite(float damage)
     {
@@ -39,6 +43,7 @@ internal sealed class Peashooter : Plant
 {
     public Peashooter(float hp) : base(hp, Balance.PeashooterInitialTimer) { }
 
+    public override PlantKind Kind => PlantKind.Peashooter;
     public override Seg[] Sprite => PlantArt.Peashooter;
 
     protected override void Act(GameWorld world, int row, int col, float dt)
@@ -56,7 +61,11 @@ internal sealed class Sunflower : Plant
 {
     public Sunflower(float hp) : base(hp, Balance.SunflowerFirst) { }
 
+    public override PlantKind Kind => PlantKind.Sunflower;
     public override Seg[] Sprite => PlantArt.Sunflower;
+
+    // 이어받은 해바라기는 '첫 사이클 5초' 혜택 없이 정상 주기(15초)로 시작한다.
+    public override void OnCarriedOver() => Timer = Balance.SunflowerInterval;
 
     protected override void Act(GameWorld world, int row, int col, float dt)
     {
@@ -72,6 +81,8 @@ internal sealed class Sunflower : Plant
 internal sealed class Wallnut : Plant
 {
     public Wallnut(float hp) : base(hp, 0f) { }
+
+    public override PlantKind Kind => PlantKind.Wallnut;
 
     // 체력 구간마다 모양이 바뀜: 66% 초과 / 33% 초과 / 그 이하
     public override Seg[] Sprite =>

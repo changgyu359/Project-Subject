@@ -99,7 +99,7 @@ internal sealed class HudView
                     "생존 시간", "Enter : 재도전   X : 타이틀");
                 break;
             case GameState.StageClear:
-                DrawEndBox(r, midY, $"스테이지 {_world.StageIndex + 1} 클리어!", Rgb.Green, "마당을 지켜냈습니다",
+                DrawEndBox(r, midY, $"스테이지 {_world.StageIndex + 1} 클리어!", Rgb.Green, "심어 둔 식물이 다음 스테이지로 이어집니다",
                     "클리어 시간", "Enter : 다음 스테이지   X : 타이틀");
                 break;
             case GameState.Victory:
